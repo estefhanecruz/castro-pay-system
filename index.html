@@ -3,21 +3,90 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
 		<title>Observatório Castro Pay</title>
 	</head>
 	<body>
-		<h1>Estabelecimentos Credenciados - Castro Pay</h1>
-		<table id="tabela-castropay">
-			<thead>
-				<tr>
-					<th>Estabelecimentos</th>
-					<th>CNPJ</th>
-					<th>Status</th>
-					<th>Valor Total</th>
-				</tr>
-			</thead>
-			<tbody id="corpo-tabela"></tbody>
-		</table>
+		<body class="bg-light">
+			<nav class="navbar navbar-dark bg-primary mb-4">
+				<div class="container">
+					<span class="navbar-brand mb-0 h1">Castro Pay - Observatório</span>
+				</div>
+			</nav>
+
+			<div class="container">
+				<div class="row mb-4">
+					<div class="col-md-4">
+						<div class="card text-white bg-success mb-3">
+							<div class="card-body">
+								<h5 class="card-title">Total Injetado</h5>
+								<p class="card-text fs-3 fw-bold" id="total-geral">R$ 0,00</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card text-white bg-info mb-3">
+							<div class="card-body">
+								<h5 class="card-title">Estabelecimentos</h5>
+								<p class="card-text fs-3 fw-bold" id="total-estabelecimentos">
+									0
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<section id="total-geral">
+					<div class="row mb-4">
+						<div class="col-md-8">
+							<div class="card shadow-sm">
+								<div class="card-header bg-white">
+									Faturamento por Estabelecimento
+								</div>
+								<div class="card-body">
+									<canvas id="graficoPizza"></canvas>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card shadow-sm bg-primary text-white text-center p-4">
+								<h5>Total Geral Injetado</h5>
+								<h2 id="total-geral">R$ 0,00</h2>
+							</div>
+						</div>
+					</div>
+				</section>
+				<section id="Relatório do credenciamento">
+					<div class="card shadow-sm">
+						<div class="card-header bg-white py-3">
+							<h6 class="m-0 font-weight-bold text-primary">
+								Relatório de Credenciamento
+							</h6>
+						</div>
+						<div class="card-body">
+							<div class="table-responsive">
+								<table class="table table-hover align-middle">
+									<thead class="table-light">
+										<tr>
+											<th>Estabelecimento</th>
+											<th>CNPJ</th>
+											<th>Status</th>
+											<th class="text-end">Valor Total</th>
+										</tr>
+									</thead>
+									<tbody id="corpo-tabela"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</body>
+
 		<script src="script.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	</body>
 </html>
